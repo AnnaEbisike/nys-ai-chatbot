@@ -418,7 +418,8 @@ def main():
 
     # ── CHAT HISTORY ──────────────────────────────────────────────────────────
     for msg in st.session_state.messages:
-        with st.chat_message(msg["role"]):
+        avatar = "🧑" if msg["role"] == "user" else "💬"
+        with st.chat_message(msg["role"], avatar=avatar):
             st.markdown(msg["content"])
 
     # ── HANDLE PENDING (suggested question click) ─────────────────────────────
@@ -426,12 +427,12 @@ def main():
         prompt = st.session_state.pending
         st.session_state.pending = None
         st.session_state.messages.append({"role": "user", "content": prompt})
-        with st.chat_message("user"):
+        with st.chat_message("user", avatar="🧑"):
             st.markdown(prompt)
 
         client = get_client()
         if client:
-            with st.chat_message("assistant"):
+            with st.chat_message("assistant", avatar="💬"):
                 response = stream_response(client, st.session_state.messages)
             st.session_state.messages.append({"role": "assistant", "content": response})
         else:
@@ -441,12 +442,12 @@ def main():
     # ── CHAT INPUT ────────────────────────────────────────────────────────────
     if prompt := st.chat_input("Ask anything about AI in New York State government..."):
         st.session_state.messages.append({"role": "user", "content": prompt})
-        with st.chat_message("user"):
+        with st.chat_message("user", avatar="🧑"):
             st.markdown(prompt)
 
         client = get_client()
         if client:
-            with st.chat_message("assistant"):
+            with st.chat_message("assistant", avatar="💬"):
                 response = stream_response(client, st.session_state.messages)
             st.session_state.messages.append({"role": "assistant", "content": response})
         else:
