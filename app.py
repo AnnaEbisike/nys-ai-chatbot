@@ -232,6 +232,8 @@ CUSTOM_CSS = """
     --light:   #94a3b8;
     --red:     #dc2626;
     --blue:    #0284c7;
+    --teal:    #0d9488;
+    --navy:    #1e3a5f;
     --font:    'Space Grotesk', -apple-system, sans-serif;
     --mono:    'Space Mono', monospace;
 }
@@ -253,15 +255,16 @@ div[data-testid="stDecoration"] { display: none; }
 
 /* ── Chat messages ──────────────────────────────────────────────────────── */
 [data-testid="stChatMessage"] {
-    background: var(--surface) !important;
+    background: #f8fafc !important;
     border: 1px solid var(--border) !important;
-    border-radius: 8px !important;
-    padding: 0.8rem 1rem !important;
+    border-left: 3px solid #1e3a5f !important;
+    border-radius: 0 8px 8px 0 !important;
+    padding: 1rem 1.2rem !important;
     margin-bottom: 0.75rem !important;
 }
-[data-testid="stChatMessage"][data-testid*="user"] {
+[data-testid="stChatMessage"]:nth-child(odd) {
     background: #f0f9ff !important;
-    border-color: #bae6fd !important;
+    border-left: 3px solid #0284c7 !important;
 }
 .stChatMessage p {
     font-size: 1.0rem !important;
@@ -271,7 +274,7 @@ div[data-testid="stDecoration"] { display: none; }
 
 /* ── Chat input ─────────────────────────────────────────────────────────── */
 .stChatInputContainer {
-    border-top: 1px solid var(--border) !important;
+    border-top: 2px solid #e2e8f0 !important;
     padding-top: 1rem !important;
     background: var(--bg) !important;
 }
@@ -284,33 +287,33 @@ div[data-testid="stDecoration"] { display: none; }
     color: var(--text) !important;
 }
 .stChatInputContainer textarea:focus {
-    border-color: var(--red) !important;
-    box-shadow: 0 0 0 2px rgba(220,38,38,0.1) !important;
+    border-color: var(--teal) !important;
+    box-shadow: 0 0 0 2px rgba(13,148,136,0.15) !important;
 }
 
 /* ── Suggested question buttons ─────────────────────────────────────────── */
 .stButton > button {
-    background: var(--surface) !important;
-    color: var(--text) !important;
-    border: 1px solid var(--border) !important;
+    background: #ffffff !important;
+    color: #1e3a5f !important;
+    border: 1px solid #bae6fd !important;
     border-radius: 20px !important;
     font-size: 0.88rem !important;
-    padding: 0.45rem 1rem !important;
+    padding: 0.5rem 1.1rem !important;
     text-align: left !important;
     transition: all 0.15s ease !important;
     white-space: normal !important;
     height: auto !important;
 }
 .stButton > button:hover {
-    background: #fef2f2 !important;
-    border-color: var(--red) !important;
-    color: var(--red) !important;
+    background: #f0fdfa !important;
+    border-color: var(--teal) !important;
+    color: var(--teal) !important;
 }
 
 /* ── Scrollbar ──────────────────────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+::-webkit-scrollbar-thumb { background: #bae6fd; border-radius: 2px; }
 </style>
 """
 
@@ -349,19 +352,30 @@ def main():
     # ── HEADER ────────────────────────────────────────────────────────────────
     st.markdown(
         """
-        <div style="padding:2.5rem 0 1.5rem 0;border-bottom:1px solid #e2e8f0;margin-bottom:1.5rem">
-            <div style="font-family:'Space Mono',monospace;font-size:0.78rem;letter-spacing:0.22em;
-                color:#dc2626;text-transform:uppercase;margin-bottom:0.6rem;font-weight:700">
-                NY GOV AI Systems Watch &nbsp;·&nbsp; Citizen Chatbot
-            </div>
-            <div style="font-size:2.2rem;font-weight:800;color:#0f172a;
-                line-height:1.1;margin-bottom:0.8rem;letter-spacing:-0.02em">
-                Ask NYS Gov AI
-            </div>
-            <div style="font-size:1.0rem;color:#64748b;max-width:600px;line-height:1.75">
-                Ask anything about how New York State government uses artificial intelligence.
-                This chatbot draws directly from the official NYS AI Systems Inventory
-                (September 2025) and answers in plain language anyone can understand.
+        <div style="background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 100%);
+            border-radius:8px;padding:2.5rem;margin-bottom:1.5rem;
+            border-left:4px solid #dc2626">
+            <div style="display:flex;align-items:flex-start;gap:1.2rem">
+                <div style="font-size:3rem;line-height:1;flex-shrink:0;
+                    filter:drop-shadow(0 2px 4px rgba(0,0,0,0.4))">💬</div>
+                <div>
+                    <div style="font-family:'Space Mono',monospace;font-size:0.75rem;
+                        letter-spacing:0.22em;color:#f87171;text-transform:uppercase;
+                        margin-bottom:0.5rem;font-weight:700">
+                        NY GOV AI Systems Watch &nbsp;·&nbsp; Citizen Chatbot
+                    </div>
+                    <div style="font-size:2.2rem;font-weight:800;color:#ffffff;
+                        line-height:1.1;margin-bottom:0.8rem;letter-spacing:-0.02em;
+                        text-shadow:0 2px 6px rgba(0,0,0,0.4)">
+                        Ask NYS Gov AI
+                    </div>
+                    <div style="font-size:1.0rem;color:#94a3b8;max-width:560px;
+                        line-height:1.75;font-weight:400">
+                        Ask anything about how New York State government uses artificial
+                        intelligence. Answers draw directly from the official NYS AI Systems
+                        Inventory (September 2025) in plain language anyone can understand.
+                    </div>
+                </div>
             </div>
         </div>
         """,
@@ -377,9 +391,11 @@ def main():
     # ── SUGGESTED QUESTIONS (only when chat is empty) ─────────────────────────
     if not st.session_state.messages:
         st.markdown(
-            '<p style="font-family:\'Space Mono\',monospace;font-size:0.72rem;'
-            'color:#94a3b8;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.8rem">'
-            "Try asking...</p>",
+            '<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;'
+            'padding:1.2rem 1.4rem;margin-bottom:1rem">'
+            '<p style="font-family:\'Space Mono\',monospace;font-size:0.72rem;font-weight:700;'
+            'color:#0284c7;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.9rem;'
+            'margin-top:0">Try asking...</p>',
             unsafe_allow_html=True,
         )
         cols = st.columns(2)
@@ -388,10 +404,11 @@ def main():
                 if st.button(question, key=f"sq_{i}"):
                     st.session_state.pending = question
                     st.rerun()
+        st.markdown("</div>", unsafe_allow_html=True)
 
         st.markdown(
             '<div style="background:#fffbeb;border:1px solid #fcd34d;border-left:3px solid #d97706;'
-            'padding:0.9rem 1.2rem;border-radius:4px;margin-top:1.5rem;font-size:0.88rem;color:#92400e">'
+            'padding:0.9rem 1.2rem;border-radius:4px;margin-top:1rem;font-size:0.88rem;color:#92400e">'
             '<strong>Note:</strong> This chatbot covers only the 19 systems disclosed in the '
             'official NYS inventory. Many state agencies did not report. An absence from this '
             'chatbot does not mean an agency does not use AI.'
